@@ -1,209 +1,73 @@
-# chinese-learning-app
+# LinguaLens — Chinese by camera and conversation
 
-LinguaLens: AI Chinese tutor — snap a photo to learn words, then practice with live voice & roleplay. React 19 + Gemini.
+[中文](#中文)
 
-## Business Context
+LinguaLens is a Mandarin practice app for individual learners. Photograph an object to learn its Chinese name, pinyin, and meaning. Save the word for spaced review, or practice listening and speaking in a live conversation or a roleplay scenario. The app is built with React, TypeScript, and Vite.
 
-- **Category:** education product
-- **Audience:** learners, teachers, parents, and education operators who need a clearer learning or exam-prep workflow.
-- **Repository status:** Public repository. Keep examples, docs, and issues free of credentials, private data, and machine-specific paths.
-- **Topics:** ai, chinese-learning, gemini, language-learning, react, spaced-repetition, typescript, webapp
+## Try the app without a Gemini key
 
-## What This Project Is For
-
-- LinguaLens: AI Chinese tutor — snap a photo to learn words, then practice with live voice & roleplay. React 19 + Gemini.
-- Give users a concrete learning workflow instead of a loose collection of content.
-- Make practice, feedback, review, or recommendation steps easier to repeat.
-
-## Where It Fits
-
-This repository supports productized learning workflows: diagnostic input, guided practice, review loops, and clearer handoff between learner, teacher, and software.
-
-## Technical Overview
-
-- **Primary language:** TypeScript
-- **Detected stack:** TypeScript, Node.js, Vite, React
-- **Default branch:** `main`
-- **Visibility:** `PUBLIC`
-- **License:** MIT License
-
-> **API boundary:** Snap uses a same-origin server proxy. Live and Roleplay receive single-use, short-lived Gemini tokens; the permanent key stays on the server. The included Vite API is restricted to local development. A public deployment still needs server-verified authentication and per-user quotas.
-
-## ✨ Features
-
-## Repository Map
-
-- `src`
-- `.env.example`
-- `LICENSE`
-- `README.md`
-- `SECURITY.md`
-- `tests`
-- `index.css`
-- `index.html`
-- `index.tsx`
-- `metadata.json`
-
-## Quick Start
-
-Use the commands that match the current project state:
+Use Node.js `^20.19.0 || >=22.12.0` with npm. From the repository root:
 
 ```bash
 npm ci
 npm run dev
-npm run build
-npm run preview
 ```
 
-Use Node.js `^20.19.0 || >=22.12.0`, as required by the locked Vite React plugin. Preview serves an existing build; run `npm run build` first.
+1. Open [http://localhost:3000](http://localhost:3000) in a fresh browser profile. Choose **Register** and create a demo account with a made-up username and a password you do not use elsewhere.
+2. Decline the camera request if it appears. The app opens in **Snap**, which can request camera access before you take a photo.
+3. Open **Review** to see the empty review queue, then **Profile** to see your local profile. The learning curve is labeled as sample data.
 
-> Gemini features require a backend. Set `GEMINI_API_KEY` in the server process environment before starting development; Vite does not load environment files. Never use a `VITE_` variable for credentials.
+This path does not use Gemini, a camera, or a microphone. The page still loads styles and fonts from external hosts. The account and learning progress live in this browser. They are not synced, and local accounts do not isolate learning data from one another within the same browser profile.
 
-## 📖 Usage
+## Practice modes and data
 
-- **Snap** — Grant camera access, point at an object, and capture. You get the word + pinyin + meaning; use **Add to SRS Review** to save a review card.
-- **Live** — Grant microphone access and start a voice session to practice speaking and listening.
-- **Roleplay** — Choose a scenario and converse in character with the AI.
-- **Review** — Work through your SRS queue to lock in vocabulary.
-- **Profile** — Check XP, level, quests, and learning progress.
+| Mode | What it does | What leaves the browser |
+| --- | --- | --- |
+| **Snap** | Captures an image and proposes vocabulary. **Add to SRS Review** saves a review card locally. | On capture, a JPEG goes to the same-origin server, which sends it to Gemini for analysis. |
+| **Live** | Starts a real-time practice session. It asks for microphone and camera access. | Microphone audio and, while video is enabled, JPEG frames can go to Gemini. Video starts enabled. |
+| **Roleplay** | Starts a conversation in a chosen scenario. Coaching tips are scripted, not pronunciation scores. | Microphone audio can go to Gemini during a voice session. |
+| **Review / Profile** | Shows the local review queue, XP, quests, and profile. | These views do not call Gemini. |
 
-## 🗺️ Status
+Use synthetic or non-sensitive material when testing AI features. Do not point a camera at people, private documents, or screens containing personal information.
 
-Active, in-public project. Core modes (Snap, Live, Roleplay, SRS, Quests/Profile) are working. Learning data persists locally. The development API proxies image analysis and issues Live tokens; production authentication and richer content remain pending. Issues and ideas are welcome.
+## Project map and verification
 
-## 🤝 Connect / About
-
-Built by **Tony (Sheng)** — a Chinese-language teacher with 6,000+ students, building AI + Chinese-teaching tools in public.
-
-If LinguaLens is useful or interesting, please **⭐ Star this repo** and **[Follow @shengdabai](https://github.com/shengdabai)** to see what ships next.
-
-More Chinese-learning and AI tools in the works:
-
-- **[chinese-mission](https://github.com/shengdabai/chinese-mission)**
-- **[LinguaLens](https://github.com/shengdabai/LinguaLens)**
-- **[hsk-prep-platform](https://github.com/shengdabai/hsk-prep-platform)**
-
-## License
-
-Released under the [MIT License](./LICENSE).
-
----
-
-# 中文
-
-**[English](#chinese-learning-app) | 中文**
-
-[![Last commit](https://img.shields.io/github/last-commit/shengdabai/chinese-learning-app)](https://github.com/shengdabai/chinese-learning-app/commits)
-[![Stars](https://img.shields.io/github/stars/shengdabai/chinese-learning-app?style=social)](https://github.com/shengdabai/chinese-learning-app/stargazers)
-[![关注 @shengdabai](https://img.shields.io/github/followers/shengdabai?style=social)](https://github.com/shengdabai)
-
-> 把镜头对准你身边的世界，和 AI 老师对话，从真实生活里学中文——而不是死记卡片。
-
-LinguaLens 把手机镜头和麦克风变成一位中文老师。对任何东西拍一张照，立刻得到它的中文词、拼音、声调，点击 Add to SRS Review 后保存一张间隔复习卡；再通过实时语音对话和角色扮演把它练熟——全部由 Google Gemini 驱动。
-
-## 为什么
-
-课本词汇之所以容易忘，是因为它和你的生活脱节。LinguaLens 让每个新词都对应你看得见的东西和一段你真正发生过的对话，于是它就记住了。本项目由一位拥有 6000+ 学员的中文老师公开打造。
-
-## 它能做什么
-
-LinguaLens 使用 React 界面和本地学习存储。图片识别通过服务端调用 Gemini；实时会话使用服务端发放的短期令牌，长期密钥不进入浏览器。
-
-## ✨ 功能
-
-- **📸 拍照即学** — 用镜头对准任意物体，Gemini 识别后返回中文词、拼音和释义；点击 **Add to SRS Review** 保存复习卡。
-- **🎥 直播模式** — 使用 Gemini 原生音频模型与 AI 老师实时语音对话，练习发音和听力。
-- **🎭 角色扮演场景** — 选择真实生活场景（点餐、打车等），在角色中进行引导式对话。
-- **🔁 SRS 间隔复习** — 内置间隔重复系统，自动安排你拍到的词进行复习，并提供进度统计。
-- **🎯 任务与档案** — 每日拍照/口语任务、XP 与等级让你持续回来；个人档案在本地记录进度。
-- **🔐 本地登录与存储** — 轻量登录 + 设备本地持久化，无需后端即可上手。
-
-## 🧱 技术栈
-
-- **React 19** + **TypeScript**
-- **Vite 6** 构建工具
-- **Google GenAI**（`@google/genai`）—— 视觉用 `gemini-2.5-flash`，实时语音用 `gemini-2.5-flash-native-audio-preview`
-- **Tailwind CSS**（CDN 引入）+ **lucide-react** 图标
-- **Web Audio API** 处理实时音频，**React 状态 + 本地存储** 做持久化（AI 调用经服务端）
-
-## 🚀 快速开始
-
-**前置要求：** Node.js `^20.19.0 || >=22.12.0`（锁文件中的 Vite React 插件要求）和一个 [Google Gemini API Key](https://ai.google.dev/)。推荐使用基于 Chromium 的浏览器以获得相机和麦克风权限。
-
-```bash
-# 1. 克隆
-git clone https://github.com/shengdabai/chinese-learning-app.git
-cd chinese-learning-app
-
-# 2. 安装依赖
-npm ci
-
-# 3. 从你的密钥管理器向服务端进程环境提供 GEMINI_API_KEY
-# 不使用 VITE_ 前缀；应用不自动读取 .env 文件
-
-# 4. 启动（开发服务器：http://localhost:3000）
-npm run dev
-```
-
-构建并预览生产版本：
-
-```bash
-npm run build
-```
-
-| Command | Purpose |
-|---|---|
-| `npm ci` | Install the exact dependencies from the lockfile. |
-| `npm run dev` | vite |
-| `npm run preview` | Preview the output of `npm run build`. |
-| `npm run build` | vite build |
-| `npm run typecheck` | Check TypeScript without emitting files. |
-| `npm test` | Run offline media lifecycle and component regression tests. |
-
-## Local Verification
+| Entry | Purpose |
+| --- | --- |
+| [`index.tsx`](index.tsx), [`src/App.tsx`](src/App.tsx) | Start React and select the current mode or local account screen. |
+| [`src/features/`](src/features/) | Snap, Live, roleplay, review, quests, profile, and local sign-in. |
+| [`vite.config.ts`](vite.config.ts), [`server/geminiApi.ts`](server/geminiApi.ts) | Local API wiring and reusable server handler. |
+| [`tests/`](tests/) | Local regression tests with mocked media, storage, and Gemini. |
 
 ```bash
 npm run typecheck
 npm test
 npm run build
+npm run preview
 ```
 
-Tests use fake media tracks, audio contexts, local storage and Gemini clients. They cover exit/error cleanup, late permission/connection results, repeated starts, and paused video/audio sending. They do not request devices or call paid APIs. The component harness checks event wiring and lifecycle; it does not replace React DOM or browser tests.
+`preview` serves a build without a Gemini API. The test suite covers cleanup after exit or errors, late permission and connection results, repeated starts, and pausing media. It does not use real devices or paid calls. Before a release, check desktop and mobile layouts and media indicators in a real browser. Exercise denial, connection failure, exit while connecting, and pause/resume separately.
 
-Before accepting a release, check desktop and mobile layouts in a real browser. In Live and Roleplay, verify permission denial, token issuance failure, connection failure, exit while connecting, and ending an active session. Confirm that camera/microphone indicators stop after exit, Live video pause stops frames, and resume restores video. Live Gemini validation requires separate authorization and a configured server key.
+## Server integration
 
-## Server Integration
+The development API mounts `/api/gemini/snap` and `/api/gemini/live-token` at the exact loopback origin `http://localhost:3000`. For AI features, supply `GEMINI_API_KEY` only to the server process. Vite does not load environment files in this setup. Never put a permanent key in a `VITE_` variable. The handler does not log or persist keys or issued tokens.
 
-`npm run dev` mounts `/api/gemini/snap` and `/api/gemini/live-token` on `http://localhost:3000`. Requests must come from a loopback connection with that exact Host and Origin. Start the app at that URL. The server reads `GEMINI_API_KEY` only when an authorized request needs the SDK. No keys or tokens are persisted or logged by the handler.
+Snap forwards bounded JPEGs using a fixed prompt and model. Live and Roleplay use short-lived Gemini tokens limited to one connection, a 60-second connection window, and a 10-minute lifetime. See [Google's ephemeral-token documentation](https://ai.google.dev/gemini-api/docs/live-api/ephemeral-tokens). The pinned SDK uses `v1alpha`; local types and mocks do not establish current upstream compatibility.
 
-`npm run build` emits static frontend assets only. `npm run preview` does **not** run the API. For a public deployment, mount `createGeminiHandler` from `server/geminiApi.ts` behind the same origin and supply `getClient` and a server-verified `authorize` callback that enforces identity, origin/CSRF checks and per-user quotas. The handler denies all requests by default. The localStorage login is a local demo feature and must never authorize server requests. Do not reuse `authorizeLocalDev` for production.
+For public hosting, the static build is not a complete backend. Mount `createGeminiHandler` behind the same origin and provide `getClient` and server-verified `authorize` logic for identity, origin/CSRF checks, and per-user quotas. The handler denies requests by default. Do not use browser-local sign-in or `authorizeLocalDev` as public API authorization. See [SECURITY.md](SECURITY.md).
 
-Snap accepts only bounded JPEG data and a fixed server prompt/model. Live tokens allow one connection, a 60-second connection window and a 10-minute lifetime, constrained to the existing audio model. This pinned SDK uses `v1alpha`; see [Google's ephemeral-token documentation](https://ai.google.dev/gemini-api/docs/live-api/ephemeral-tokens). Upstream compatibility has only been verified against local SDK types and mocks, not a paid call.
+## 中文
 
-Invalid saved SRS entries are excluded from the working list, and invalid profiles fall back to independent defaults. Before replacing either stored collection, the first previous raw value is retained under its `_recovery` key. Profile charts are labeled sample data; roleplay coaching tips are scripted, not pronunciation assessment. Local account data isolation remains pending.
+[English](#lingualens--chinese-by-camera-and-conversation)
 
-## Operating Notes
+LinguaLens 面向自学中文的人。用相机拍一个物品，可以查中文名称、拼音和释义，再把词存进间隔复习队列。也可以用实时对话和角色扮演练习听说。
 
-- Keep real credentials out of the repository. Use local environment files, GitHub repository secrets, or the deployment platform secret manager.
-- If a `.env.example` file exists, treat it as documentation only; never commit filled-in `.env` files.
-- Before publishing screenshots, demos, or client examples, remove private names, internal paths, account IDs, and API endpoints.
-- The `Repository Hygiene` workflow is a lightweight guardrail, not a replacement for product-specific tests.
+**不使用 Gemini 密钥也可以试用界面。** 安装 Node.js `^20.19.0 || >=22.12.0`，在仓库根目录运行 `npm ci` 和 `npm run dev`。打开 [http://localhost:3000](http://localhost:3000)，用全新的浏览器配置和虚构账号注册。进入 **Snap** 时可以拒绝相机权限，然后打开 **Review** 看空队列，打开 **Profile** 看标有样例数据的学习曲线。账号和学习记录只存当前浏览器，不会同步；同一浏览器内，不同账号的学习记录尚未隔离。页面仍会从外部加载样式和字体。
 
-## Delivery Checklist
+**使用 AI 前先确认数据去向。** Snap 会把捕获的 JPEG 通过服务端发送给 Gemini。Live 会请求相机和麦克风权限；视频默认打开，可能连同音频发送画面。角色扮演的语音会话也会向 Gemini 发送音频。请勿使用真实学员信息、私人照片或录音。永久密钥只放服务端；静态预览没有 API，本地登录不能作为生产鉴权。
 
-- [ ] README describes the user, business outcome, and operating boundary.
-- [ ] Setup or preview commands are current and do not rely on private machine state.
-- [ ] No real secrets, private user data, or machine-local state are tracked.
-- [ ] Screenshots, demos, or sample outputs are safe to share publicly when the repository is public.
-- [ ] Product-specific tests or smoke checks are documented before production use.
+维护时运行 `npm run typecheck`、`npm test`、`npm run build`。本地测试使用模拟设备和 Gemini 客户端，不代表真实浏览器、相机或模型已经验收。
 
-## Roadmap
+## License and related projects
 
-- Tighten the fastest path from clone to useful demo.
-- Add project-specific screenshots, sample outputs, or a short walkthrough where useful.
-- Promote repeated manual steps into scripts, tests, or documented workflows.
-- Keep security, privacy, and licensing boundaries explicit as the project evolves.
-
-## Maintainer Notes
-
-Maintained by [Tony Sheng](https://github.com/shengdabai). This README is written as a business-facing handoff: it should help a future collaborator, client, or reviewer understand why the repository exists, how to inspect it, and what must be true before it is reused or shipped.
+[MIT License](LICENSE) · [Chinese Mission](https://github.com/shengdabai/chinese-mission) · [HSK Prep Platform](https://github.com/shengdabai/hsk-prep-platform) · [More projects](https://github.com/shengdabai)
